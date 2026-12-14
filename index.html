@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GIET Mess" />
+  <meta name="description" content="GIET University Central Mess Menu & Live Meal Countdown (W.E.F. 01.12.2026)" />
+  <title>GIET Central Mess — Menu & Live Timer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="GIET Mess Icon" class="brand-icon" width="38" height="38" />
+        <div class="brand-text">
+          <h1>GIET Central Mess</h1>
+          <p id="headerSubtitle">Gunupur, Odisha • W.E.F. 01.12.2026</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="authTriggerBtn" class="icon-btn auth-pill" type="button" aria-label="Account and Google Sign-In">
+          <span id="authTriggerContent" class="auth-trigger-inner">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Sign in</span>
+          </span>
+        </button>
+        <button id="installBtn" class="icon-btn install-pill hidden" type="button" aria-label="Install app">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- TODAY TAB -->
+      <section id="tab-today" class="tab-panel active" aria-label="Today's Mess Menu">
+        <!-- Live Status & Countdown Hero Card -->
+        <article id="liveHeroCard" class="hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span id="liveBadge" class="status-badge">
+              <span class="pulse-dot"></span>
+              <span id="liveBadgeText">LOADING</span>
+            </span>
+            <span id="liveClock" class="live-clock">--:--:--</span>
+          </div>
+
+          <div class="hero-body">
+            <div>
+              <p id="heroSubLabel" class="hero-sublabel">Current / Next Meal</p>
+              <h2 id="heroMealName" class="hero-meal-name">--</h2>
+              <p id="heroSlotTime" class="hero-slot-time">--</p>
+            </div>
+            <div class="countdown-box">
+              <span id="countdownCaption" class="countdown-caption">Ends in</span>
+              <strong id="countdownClock" class="countdown-clock">00:00:00</strong>
+            </div>
+          </div>
+
+          <div id="heroProgressWrap" class="progress-wrap hidden">
+            <div id="heroProgressBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+
+          <div id="heroPreviewItems" class="hero-items"></div>
+
+          <div class="hero-footer">
+            <label class="holiday-toggle" for="holidayCheckbox">
+              <input type="checkbox" id="holidayCheckbox" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span id="holidayLabel" class="toggle-text">Holiday Timing</span>
+            </label>
+            <span id="scheduleBadge" class="schedule-pill">Regular Timing</span>
+          </div>
+        </article>
+
+        <!-- Day Selector Strip -->
+        <div class="day-strip-wrap">
+          <div id="dayStrip" class="day-strip" role="tablist" aria-label="Select day of week"></div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-row">
+          <div class="section-heading">
+            <h3 id="selectedDayTitle">Today's Menu</h3>
+            <span id="selectedDaySub" class="muted-text"></span>
+          </div>
+          <div class="diet-pills" role="group" aria-label="Dietary filter">
+            <button class="diet-btn active" data-diet="all" type="button">All</button>
+            <button class="diet-btn" data-diet="veg" type="button">Veg</button>
+            <button class="diet-btn" data-diet="nonveg" type="button">Non-Veg</button>
+          </div>
+        </div>
+
+        <!-- 4 Meal Cards -->
+        <div id="todayMealsGrid" class="meals-grid"></div>
+      </section>
+
+      <!-- FULL WEEK TAB -->
+      <section id="tab-week" class="tab-panel" aria-label="Full Weekly Menu">
+        <div class="search-bar-card">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="weekSearchInput" type="search" placeholder="Search dish (e.g. Paneer, Biryani, Idli, Fish)..." autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="section-heading">
+            <h3>7-Day Schedule</h3>
+            <span id="weekResultCount" class="muted-text">December 2026</span>
+          </div>
+          <div class="diet-pills" role="group" aria-label="Weekly dietary filter">
+            <button class="diet-btn week-diet-btn active" data-diet="all" type="button">All</button>
+            <button class="diet-btn week-diet-btn" data-diet="veg" type="button">Veg</button>
+            <button class="diet-btn week-diet-btn" data-diet="nonveg" type="button">Non-Veg</button>
+          </div>
+        </div>
+
+        <div id="weekList" class="week-list"></div>
+      </section>
+
+      <!-- TIMINGS & INFO TAB -->
+      <section id="tab-timings" class="tab-panel" aria-label="Mess Timings and App Info">
+        <div class="info-card">
+          <div class="info-card-header">
+            <h3>Official Mess Timings</h3>
+            <span class="chip-orange">W.E.F. 01.12.2026</span>
+          </div>
+          <div class="timing-table">
+            <div class="timing-row header">
+              <span>Meal</span>
+              <span>Mon – Sat</span>
+              <span>Sun &amp; Holiday</span>
+            </div>
+            <div class="timing-row">
+              <strong>Breakfast</strong>
+              <span>6:30 AM – 8:30 AM</span>
+              <span class="highlight-time">8:00 AM – 9:30 AM</span>
+            </div>
+            <div class="timing-row">
+              <strong>Lunch</strong>
+              <span>12:45 PM – 2:45 PM</span>
+              <span class="highlight-time">12:30 PM – 2:30 PM</span>
+            </div>
+            <div class="timing-row">
+              <strong>Snacks / Tea</strong>
+              <span>6:00 PM – 7:00 PM</span>
+              <span>6:00 PM – 7:00 PM</span>
+            </div>
+            <div class="timing-row">
+              <strong>Dinner</strong>
+              <span>8:00 PM – 9:45 PM</span>
+              <span>8:00 PM – 9:45 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h3>Use as a Mobile App</h3>
+            <span class="chip-green">Offline Ready</span>
+          </div>
+          <p class="info-copy">
+            This app works completely offline once opened. Add it to your phone's home screen for one-tap access before heading to the Central Mess:
+          </p>
+          <ul class="install-steps">
+            <li><strong>Android (Chrome / Edge):</strong> Tap the <strong>Install</strong> button at the top, or open browser menu <strong>(⋮) → Add to Home screen / Install app</strong>.</li>
+            <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button and choose <strong>Add to Home Screen</strong>.</li>
+          </ul>
+          <button id="manualInstallBtn" class="primary-btn hidden" type="button">Install GIET Mess App</button>
+        </div>
+
+        <div class="info-card notice-card">
+          <h3>Circular Details</h3>
+          <p class="info-copy">
+            <strong>GIET University, Gunupur, Odisha</strong><br />
+            Menu for Central Mess (Breakfast, Lunch, Snacks, Dinner)<br />
+            Month: December - 2026 • W.E.F. 01.12.2026<br />
+            Issued by: Registrar, GIET University (28/11/2026)
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="today" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Today</span>
+      </button>
+      <button class="nav-btn" data-tab="week" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Full Week</span>
+      </button>
+      <button class="nav-btn" data-tab="timings" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Timings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Google Sign-In & Profile Bottom Sheet Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Student Account</h3>
+        <button id="closeAuthModalBtn" class="clear-btn" type="button" aria-label="Close account modal">✕</button>
+      </div>
+
+      <!-- Signed Out View -->
+      <div id="authSignedOutView">
+        <p class="info-copy">Sign in to save your Veg/Non-Veg diet preference and personalize your GIET Central Mess app.</p>
+
+        <div id="gsiLiveSection" class="gsi-box hidden">
+          <div id="gsiButtonContainer" class="gsi-btn-wrap"></div>
+          <p class="muted-text center-text">Powered by Google Identity Services</p>
+        </div>
+
+        <div id="gsiSetupSection" class="setup-box">
+          <button id="googleActionBtn" class="google-btn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Sign in with Google</span>
+          </button>
+
+          <details id="clientIdConfigDetails" class="config-details">
+            <summary>Configure Google OAuth Client ID</summary>
+            <p class="muted-text" style="margin-top:6px;">
+              Paste your Google Cloud Web Client ID (add <code id="currentOriginCode"></code> to Authorized JavaScript origins):
+            </p>
+            <div class="input-row">
+              <input id="googleClientIdInput" type="text" placeholder="123456-abc.apps.googleusercontent.com" />
+              <button id="saveClientIdBtn" class="small-btn" type="button">Save</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="divider-row"><span>or quick local profile</span></div>
+
+        <form id="localProfileForm" class="local-form">
+          <input id="localNameInput" type="text" placeholder="Your Name (e.g. Akash)" required />
+          <input id="localEmailInput" type="text" placeholder="Roll No. or Email (e.g. 23cse@giet.edu)" required />
+          <button class="primary-btn" type="submit">Continue as Student</button>
+        </form>
+      </div>
+
+      <!-- Signed In View -->
+      <div id="authSignedInView" class="hidden">
+        <div class="profile-card">
+          <div id="profileAvatar" class="profile-avatar">A</div>
+          <div class="profile-meta">
+            <h4 id="profileName">Student</h4>
+            <p id="profileEmail" class="muted-text">student@giet.edu</p>
+            <span id="profileProviderBadge" class="chip-green">Google Account</span>
+          </div>
+        </div>
+
+        <div class="pref-section">
+          <label class="pref-label">Default Mess Diet Filter</label>
+          <div class="diet-pills full-width-pills" role="group" aria-label="Saved dietary preference">
+            <button class="diet-btn pref-diet-btn" data-diet="all" type="button">All</button>
+            <button class="diet-btn pref-diet-btn" data-diet="veg" type="button">Veg Only</button>
+            <button class="diet-btn pref-diet-btn" data-diet="nonveg" type="button">Non-Veg</button>
+          </div>
+        </div>
+
+        <div id="resetClientWrap" class="hidden" style="margin-top:10px;">
+          <button id="clearClientIdBtn" class="text-link-btn" type="button">Change Google Client ID</button>
+        </div>
+
+        <button id="signOutBtn" class="outline-danger-btn" type="button">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js?v=3"></script>
+  <script src="./timer.js?v=3"></script>
+  <script src="./auth.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
+</body>
+</html>

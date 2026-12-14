@@ -1,0 +1,13 @@
+{
+  "name": "giet-central-mess-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GIET University Central Mess Menu & Live Meal Countdown PWA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
